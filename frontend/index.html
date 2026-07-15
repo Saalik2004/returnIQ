@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReturnIQ — Returns Assistant</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo"><i class="ti ti-arrow-back-up"></i></div>
+    <span class="nav-name">ReturnIQ</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">Chat</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <!-- SIDEBAR: Return History -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Return History</span>
+      <button class="clear-btn" onclick="clearHistory()" title="Clear history">
+        <i class="ti ti-trash"></i>
+      </button>
+    </div>
+    <div class="history-list" id="historyList">
+      <div class="history-empty">No returns yet.<br>Start a conversation.</div>
+    </div>
+  </aside>
+
+  <!-- MAIN: Chat -->
+  <main class="main">
+    <div class="app">
+
+      <div class="app-header">
+        <div class="logo"><i class="ti ti-arrow-back-up"></i></div>
+        <div class="header-text">
+          <h2>ReturnIQ</h2>
+          <p>Returns &amp; Refund Resolution Assistant</p>
+        </div>
+        <div class="status-dot" id="statusDot" title="Online"></div>
+      </div>
+
+      <div class="order-panel">
+        <span class="panel-label">Try an order:</span>
+        <div class="order-chip active" onclick="loadOrder(0)">ORD-7821 · Eligible</div>
+        <div class="order-chip" onclick="loadOrder(1)">ORD-3304 · Window closed</div>
+        <div class="order-chip" onclick="loadOrder(2)">ORD-9915 · Damaged</div>
+        <div class="order-chip" onclick="loadOrder(3)">ORD-0142 · Digital</div>
+      </div>
+
+      <div class="chat-area" id="chatArea"></div>
+
+      <div class="input-bar">
+        <textarea id="userInput" placeholder="Describe your return issue…" rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMsg()" aria-label="Send">
+          <i class="ti ti-send"></i>
+        </button>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="history.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

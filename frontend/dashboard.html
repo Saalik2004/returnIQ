@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReturnIQ — Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo"><i class="ti ti-arrow-back-up"></i></div>
+    <span class="nav-name">ReturnIQ</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Chat</a>
+    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+  </div>
+</nav>
+
+<div class="dash-page">
+  <div class="dash-header">
+    <h1 class="dash-title">Returns Dashboard</h1>
+    <p class="dash-subtitle">Overview of all resolved return cases</p>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="stat-grid" id="statGrid">
+    <div class="stat-card">
+      <div class="stat-icon teal"><i class="ti ti-package-return"></i></div>
+      <div class="stat-value" id="totalReturns">0</div>
+      <div class="stat-label">Total Returns</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="ti ti-cash"></i></div>
+      <div class="stat-value" id="totalRefunds">0</div>
+      <div class="stat-label">Refunds Issued</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple"><i class="ti ti-replace"></i></div>
+      <div class="stat-value" id="totalReplacements">0</div>
+      <div class="stat-label">Replacements</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon red"><i class="ti ti-x"></i></div>
+      <div class="stat-value" id="totalRejected">0</div>
+      <div class="stat-label">Rejected</div>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <!-- REASON BREAKDOWN -->
+    <div class="dash-card">
+      <div class="dash-card-title">Return Reasons</div>
+      <div id="reasonChart" class="bar-chart"></div>
+    </div>
+
+    <!-- RESOLUTION BREAKDOWN -->
+    <div class="dash-card">
+      <div class="dash-card-title">Resolution Types</div>
+      <div id="resolutionChart" class="bar-chart"></div>
+    </div>
+  </div>
+
+  <!-- CASE TABLE -->
+  <div class="dash-card full-width">
+    <div class="dash-card-title">All Cases</div>
+    <div class="table-wrap">
+      <table class="case-table" id="caseTable">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Item</th>
+            <th>Reason</th>
+            <th>Resolution</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="caseTableBody">
+          <tr><td colspan="5" class="empty-row">No cases yet. Start resolving returns in the Chat tab.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="history.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
