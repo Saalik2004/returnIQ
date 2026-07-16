@@ -1,7 +1,7 @@
 // ── CONFIG ────────────────────────────────────────────────────────────────────
 // Point this to your backend. For local dev: http://localhost:3001/api/resolve
 // For production: https://your-backend.onrender.com/api/resolve
-const API_URL = "http://localhost:3001/api/resolve";
+const API_URL = "https://returniq-vvnf.onrender.com/api/resolve";
 
 // ── STATE ─────────────────────────────────────────────────────────────────────
 let currentOrder = ORDERS[0];
